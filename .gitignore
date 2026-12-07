@@ -1,0 +1,14 @@
+# Visual Studio local settings and cache
+.vs/
+*.user
+*.suo
+
+# .NET build and test output
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Tt]est[Rr]esults/
+
+# Windows Explorer metadata
+Thumbs.db
+Desktop.ini
