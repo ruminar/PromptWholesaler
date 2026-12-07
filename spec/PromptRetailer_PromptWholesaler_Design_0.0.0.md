@@ -1,6 +1,7 @@
 # PromptRetailer / PromptWholesaler 基本設計書
 
-- 版数：0.1（設計レビュー用ドラフト）
+- 文書改訂番号　Rev. 1
+- 対象バージョン　0.0.0（設計レビュー用ドラフト）
 - 作成日：2026-12-08
 - 対象：ComfyUI-PromptRetailer / PromptWholesaler
 - ライセンス：両プロジェクトとも GPL v3.0
