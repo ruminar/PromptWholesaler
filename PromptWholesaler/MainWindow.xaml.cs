@@ -6,7 +6,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using Microsoft.Win32;
 
 namespace PromptWholesaler;
@@ -38,7 +37,10 @@ public partial class MainWindow : Window
     private void Report(string message, bool error = false)
     {
         Status.Text = message;
-        Status.Foreground = error ? Brushes.DarkRed : Brushes.DarkSlateGray;
+        if (error)
+            Status.SetResourceReference(TextBlock.ForegroundProperty, "SystemFillColorCriticalBrush");
+        else
+            Status.ClearValue(TextBlock.ForegroundProperty);
     }
 
     private void Run(Action action)

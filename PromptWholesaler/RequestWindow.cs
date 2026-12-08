@@ -3,7 +3,6 @@ using System.Runtime.InteropServices;
 using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 
 namespace PromptWholesaler;
 
@@ -65,14 +64,23 @@ internal sealed class RequestWindow : Window
             try
             {
                 Clipboard.SetText(_preview.Text);
-                _status.Text = "コピーしました。";
+                Report("コピーしました。");
             }
             catch (ExternalException error)
             {
-                _status.Text = error.Message;
+                Report(error.Message, error: true);
             }
         };
         Refresh();
+    }
+
+    private void Report(string message, bool error = false)
+    {
+        _status.Text = message;
+        if (error)
+            _status.SetResourceReference(TextBlock.ForegroundProperty, "SystemFillColorCriticalBrush");
+        else
+            _status.ClearValue(TextBlock.ForegroundProperty);
     }
 
     private void Refresh()
@@ -80,8 +88,7 @@ internal sealed class RequestWindow : Window
         bool valid = int.TryParse(_count.Text, NumberStyles.None, CultureInfo.InvariantCulture, out int count)
             && count is >= 1 and <= 1000;
         _copy.IsEnabled = valid;
-        _status.Foreground = valid ? Brushes.DarkSlateGray : Brushes.DarkRed;
-        _status.Text = valid ? "" : "希望件数は 1～1000 の整数を入力してください。";
+        Report(valid ? "" : "希望件数は 1～1000 の整数を入力してください。", error: !valid);
         _preview.Text = valid ? Build(_definition, _category, _terms, _model.Text, count, _instructions.Text) : "";
     }
 
